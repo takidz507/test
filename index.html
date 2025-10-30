@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Box Vault - Secure File Storage</title>
+    <meta name="theme-color" content="#1a1a2e">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="logo-container">
+            <div class="t-logo">T</div>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <div class="t-logo">T</div>
+            <h1 data-i18n="appTitle">T-Box Vault</h1>
+            <p data-i18n="appSubtitle">Secure File Storage</p>
+            
+            <div class="pin-input-container">
+                <input type="password" id="pin-input" maxlength="6" placeholder="Enter PIN" data-i18n-placeholder="enterPin">
+                <div class="pin-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            
+            <div class="login-options">
+                <button id="biometric-btn" class="btn-secondary" data-i18n="useBiometric">Use Biometric</button>
+                <div class="language-switcher">
+                    <button id="lang-en" class="lang-btn active">EN</button>
+                    <button id="lang-ar" class="lang-btn">AR</button>
+                </div>
+            </div>
+            
+            <div id="login-error" class="error-message"></div>
+            <p class="setup-hint" data-i18n="firstTimeHint">First time? Enter any 6-digit PIN to set up</p>
+        </div>
+    </div>
+
+    <!-- Main Vault Interface -->
+    <div id="vault-screen" class="screen">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="t-logo-small">T</div>
+                <h1 data-i18n="appTitle">T-Box Vault</h1>
+            </div>
+            <div class="header-right">
+                <button id="add-file-btn" class="icon-btn" title="Add File">+</button>
+                <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <main class="vault-content">
+            <div class="files-grid" id="files-grid">
+                <!-- Files will be dynamically added here -->
+            </div>
+            
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">📁</div>
+                <h3 data-i18n="noFiles">No files yet</h3>
+                <p data-i18n="addFirstFile">Add your first file to secure it with encryption</p>
+                <button id="add-first-file" class="btn-primary" data-i18n="addFile">Add File</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <header class="app-header">
+            <button id="back-btn" class="icon-btn">←</button>
+            <h1 data-i18n="settings">Settings</h1>
+        </header>
+
+        <div class="settings-content">
+            <div class="setting-group">
+                <h3 data-i18n="security">Security</h3>
+                <div class="setting-item">
+                    <label data-i18n="changePin">Change PIN</label>
+                    <button id="change-pin-btn" class="btn-secondary" data-i18n="change">Change</button>
+                </div>
+                <div class="setting-item">
+                    <label data-i18n="setDecoyPin">Set Decoy PIN</label>
+                    <button id="set-decoy-btn" class="btn-secondary" data-i18n="configure">Configure</button>
+                </div>
+                <div class="setting-item">
+                    <label data-i18n="enableBiometric">Enable Biometric</label>
+                    <label class="switch">
+                        <input type="checkbox" id="biometric-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label data-i18n="wipeOnFail">Wipe data after 5 failed attempts</label>
+                    <label class="switch">
+                        <input type="checkbox" id="wipe-on-fail">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3 data-i18n="backup">Backup</h3>
+                <div class="setting-item">
+                    <label data-i18n="exportBackup">Export Backup</label>
+                    <button id="export-backup" class="btn-secondary" data-i18n="export">Export</button>
+                </div>
+                <div class="setting-item">
+                    <label data-i18n="importBackup">Import Backup</label>
+                    <input type="file" id="import-backup" accept=".tbox" style="display: none;">
+                    <button id="import-backup-btn" class="btn-secondary" data-i18n="import">Import</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3 data-i18n="appearance">Appearance</h3>
+                <div class="setting-item">
+                    <label data-i18n="language">Language</label>
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="setting-group danger-zone">
+                <h3 data-i18n="dangerZone">Danger Zone</h3>
+                <button id="wipe-data" class="btn-danger" data-i18n="wipeAllData">Wipe All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="change-pin-modal" class="modal">
+        <div class="modal-content">
+            <h3 data-i18n="changePin">Change PIN</h3>
+            <input type="password" id="new-pin" maxlength="6" placeholder="New PIN" data-i18n-placeholder="newPin">
+            <input type="password" id="confirm-pin" maxlength="6" placeholder="Confirm PIN" data-i18n-placeholder="confirmPin">
+            <div class="modal-actions">
+                <button id="cancel-pin-change" class="btn-secondary" data-i18n="cancel">Cancel</button>
+                <button id="confirm-pin-change" class="btn-primary" data-i18n="confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Input (Hidden) -->
+    <input type="file" id="file-input" multiple style="display: none;">
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p id="loading-text">Processing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
